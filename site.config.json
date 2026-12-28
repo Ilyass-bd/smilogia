@@ -1,4 +1,5 @@
 {
+  "credit": { "show": true, "name": "Ilyass Badreddine", "whatsapp": "+212701146769" },
   "name": { "fr": "Smilogia", "en": "Smilogia", "ar": "سمايلوجيا" },
   "tagline": { "fr": "Dentiste sur rendez-vous", "en": "Dental appointments", "ar": "طبيب أسنان بالموعد" },
   "whatsappNumber": "+212701146769",
