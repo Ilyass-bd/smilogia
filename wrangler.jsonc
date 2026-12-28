@@ -1,0 +1,9 @@
+{
+  // One free Cloudflare Worker serves both the site (dist/) and the booking API.
+  "name": "smilogia",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "dist", "run_worker_first": ["/api/*"] },
+  // The free plan allows 10 databases, so this demo shares the barber's, in its own table. A real client gets their own.
+  "d1_databases": [{ "binding": "DB", "database_name": "nassim-barber", "database_id": "2f6909d0-8131-4076-8384-90d5a77c9752" }]
+}

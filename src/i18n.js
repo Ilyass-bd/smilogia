@@ -1,0 +1,66 @@
+// Interface texts. The cabinet, its treatments and prices are in site.config.json.
+export const locales = { fr: 'fr-MA', en: 'en-GB', ar: 'ar-MA' }
+export const money = (n, lang) => `${n} ${lang === 'ar' ? 'درهم' : 'DH'}`
+const format = (date, lang, options) => new Intl.DateTimeFormat(locales[lang], { ...options, timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`))
+export const longDate = (date, lang) => format(date, lang, { weekday: 'long', day: 'numeric', month: 'long' })
+export const shortDate = (date, lang) => format(date, lang, { weekday: lang === 'ar' ? 'long' : 'short', day: 'numeric', month: 'short' })
+
+export const strings = {
+  fr: {
+    language: 'Langue', darkMode: 'Mode sombre',
+    title: 'Votre rendez-vous,', titleBold: 'noté en 1 minute.',
+    card: 'Carton de rendez-vous', treatment: 'Soin', day: 'Jour', hour: 'Heure', toChoose: 'à choisir', today: 'Aujourd’hui', from: 'dès', minutes: '{n} min',
+    freeTimes: 'Heures libres', morning: 'Matin', afternoon: 'Après-midi', none: 'Plus d’heure libre ce jour. Choisissez un autre jour.',
+    pick: 'Choisissez une heure', next: 'Continuer avec {t}', pain: 'Vous avez mal ?', call: 'Appeler',
+    almost: 'Il ne reste', almostBold: 'que votre nom.', back: 'Changer d’heure', name: 'Votre nom', phone: 'Téléphone (WhatsApp)',
+    confirmNote: 'Le cabinet confirme l’heure par téléphone ou WhatsApp. N’envoyez aucun détail médical.',
+    send: 'Demander ce rendez-vous', sending: 'Envoi…', ok: 'Demande', okBold: 'envoyée.', okText: 'L’heure n’est réservée qu’après la confirmation du cabinet.',
+    failed: 'L’envoi a échoué. Réessayez ou écrivez sur WhatsApp.', tooMany: 'Trop de demandes avec ce numéro. Réessayez dans quelques minutes.',
+    taken: 'Cette heure vient d’être prise. Choisissez-en une autre.', busyUnknown: 'Impossible de vérifier les heures. Le cabinet vous le confirmera.',
+    hours: 'Horaires', weekdays: 'Du lundi au vendredi', saturday: 'Samedi', sunday: 'Fermé le dimanche.', find: 'Nous trouver', hello: 'Bonjour, je voudrais un rendez-vous.',
+    sample: 'Cabinet de démonstration : dentiste et prix d’exemple.', owner: 'Espace cabinet',
+    errors: { treatment: 'Choisissez un soin.', time: 'Cette heure n’est plus disponible.', name: 'Indiquez votre nom.', phone: 'Numéro marocain attendu, par exemple 06 12 34 56 78.' },
+    password: 'Mot de passe', signIn: 'Se connecter', signOut: 'Se déconnecter', site: 'Retour au site',
+    wrong: 'Mot de passe incorrect.', loadError: 'Connexion impossible.', retry: 'Réessayer', loading: 'Chargement…',
+    requests: 'Demandes à traiter', noRequests: 'Aucune demande en attente.', confirm: 'Confirmer', refuse: 'Refuser', clash: 'Cette heure est déjà prise.',
+    planning: 'La journée', earlier: 'Jour d’avant', later: 'Jour d’après', free: 'Libre', waiting: 'Demande en attente', blocked: 'Bloqué', block: 'Bloquer', cancel: 'Annuler', confirmCancel: 'Libérer l’heure de {n} ?', closed: 'Le cabinet est fermé ce jour.',
+  },
+  en: {
+    language: 'Language', darkMode: 'Dark mode',
+    title: 'Your appointment,', titleBold: 'booked in 1 minute.',
+    card: 'Appointment card', treatment: 'Treatment', day: 'Day', hour: 'Time', toChoose: 'choose', today: 'Today', from: 'from', minutes: '{n} min',
+    freeTimes: 'Free times', morning: 'Morning', afternoon: 'Afternoon', none: 'No free time left that day. Choose another day.',
+    pick: 'Choose a time', next: 'Continue with {t}', pain: 'In pain?', call: 'Call',
+    almost: 'All that is left', almostBold: 'is your name.', back: 'Change the time', name: 'Your name', phone: 'Phone (WhatsApp)',
+    confirmNote: 'The cabinet confirms the time by phone or WhatsApp. Do not send medical details.',
+    send: 'Request this appointment', sending: 'Sending…', ok: 'Request', okBold: 'sent.', okText: 'The time is booked only once the cabinet confirms.',
+    failed: 'Sending failed. Try again or write on WhatsApp.', tooMany: 'Too many requests with this number. Try again in a few minutes.',
+    taken: 'That time has just been taken. Choose another one.', busyUnknown: 'Times could not be checked. The cabinet will confirm.',
+    hours: 'Opening hours', weekdays: 'Monday to Friday', saturday: 'Saturday', sunday: 'Closed on Sunday.', find: 'Find us', hello: 'Hello, I would like an appointment.',
+    sample: 'Demo cabinet: sample dentist and prices.', owner: 'Cabinet area',
+    errors: { treatment: 'Choose a treatment.', time: 'That time is no longer available.', name: 'Enter your name.', phone: 'Enter a Moroccan number, for example 06 12 34 56 78.' },
+    password: 'Password', signIn: 'Sign in', signOut: 'Sign out', site: 'Back to the site',
+    wrong: 'Wrong password.', loadError: 'Could not connect.', retry: 'Retry', loading: 'Loading…',
+    requests: 'Requests to answer', noRequests: 'No request is waiting.', confirm: 'Confirm', refuse: 'Refuse', clash: 'That time is already taken.',
+    planning: 'The day', earlier: 'Day before', later: 'Day after', free: 'Free', waiting: 'Request waiting', blocked: 'Blocked', block: 'Block', cancel: 'Cancel', confirmCancel: 'Free the {n} time?', closed: 'The cabinet is closed that day.',
+  },
+  ar: {
+    language: 'اللغة', darkMode: 'الوضع الداكن',
+    title: 'موعدكم', titleBold: 'في دقيقة واحدة.',
+    card: 'بطاقة الموعد', treatment: 'العلاج', day: 'اليوم', hour: 'الساعة', toChoose: 'اختاروا', today: 'اليوم', from: 'ابتداء من', minutes: '{n} دقيقة',
+    freeTimes: 'الأوقات المتاحة', morning: 'صباحا', afternoon: 'بعد الزوال', none: 'لا يوجد وقت متاح في هذا اليوم. اختاروا يوما آخر.',
+    pick: 'اختاروا ساعة', next: 'متابعة: {t}', pain: 'تحسون بألم؟', call: 'اتصلوا',
+    almost: 'بقي فقط', almostBold: 'اسمكم.', back: 'تغيير الساعة', name: 'الاسم', phone: 'الهاتف (واتساب)',
+    confirmNote: 'تؤكد العيادة الموعد بالهاتف أو واتساب. لا ترسلوا أي معلومات طبية.',
+    send: 'طلب هذا الموعد', sending: 'جار الإرسال…', ok: 'تم إرسال', okBold: 'الطلب.', okText: 'لا يحجز الوقت إلا بعد تأكيد العيادة.',
+    failed: 'تعذر الإرسال. أعيدوا المحاولة أو راسلونا على واتساب.', tooMany: 'طلبات كثيرة بهذا الرقم. حاولوا بعد دقائق.',
+    taken: 'تم أخذ هذا الوقت للتو. اختاروا وقتا آخر.', busyUnknown: 'تعذر التحقق من الأوقات. ستؤكدها لكم العيادة.',
+    hours: 'أوقات العمل', weekdays: 'من الاثنين إلى الجمعة', saturday: 'السبت', sunday: 'مغلق يوم الأحد.', find: 'أين تجدوننا', hello: 'السلام عليكم، أريد موعدا.',
+    sample: 'عيادة تجريبية: الطبيب والأثمنة للمثال فقط.', owner: 'فضاء العيادة',
+    errors: { treatment: 'اختاروا علاجا.', time: 'هذا الوقت لم يعد متاحا.', name: 'اكتبوا اسمكم.', phone: 'رقم مغربي، مثلا 06 12 34 56 78.' },
+    password: 'كلمة السر', signIn: 'دخول', signOut: 'خروج', site: 'العودة إلى الموقع',
+    wrong: 'كلمة السر خاطئة.', loadError: 'تعذر الاتصال.', retry: 'إعادة المحاولة', loading: 'جار التحميل…',
+    requests: 'طلبات تنتظر الرد', noRequests: 'لا يوجد طلب في الانتظار.', confirm: 'تأكيد', refuse: 'رفض', clash: 'هذا الوقت محجوز.',
+    planning: 'برنامج اليوم', earlier: 'اليوم السابق', later: 'اليوم التالي', free: 'متاح', waiting: 'طلب في الانتظار', blocked: 'محجوز', block: 'إغلاق', cancel: 'إلغاء', confirmCancel: 'تحرير ساعة {n}؟', closed: 'العيادة مغلقة في هذا اليوم.',
+  },
+}

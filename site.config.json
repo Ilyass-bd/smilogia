@@ -1,0 +1,24 @@
+{
+  "name": { "fr": "Smilogia", "en": "Smilogia", "ar": "سمايلوجيا" },
+  "tagline": { "fr": "Dentiste sur rendez-vous", "en": "Dental appointments", "ar": "طبيب أسنان بالموعد" },
+  "whatsappNumber": "+212701146769",
+  "phone": "+212 701 146 769",
+  "address": {
+    "fr": "15 avenue des Orangers, 1er étage (adresse fictive)",
+    "en": "15 avenue des Orangers, 1st floor (sample address)",
+    "ar": "15 شارع البرتقال، الطابق الأول (عنوان وهمي)"
+  },
+  "timeZone": "Africa/Casablanca",
+  "hours": {
+    "weekdays": [["09:00", "12:30"], ["14:30", "18:30"]],
+    "saturday": [["09:00", "12:30"]],
+    "closedDays": [0]
+  },
+  "daysAhead": 21,
+  "treatments": [
+    { "id": "checkup", "name": { "fr": "Consultation", "en": "Check-up", "ar": "استشارة" }, "minutes": 30, "price": 200 },
+    { "id": "cleaning", "name": { "fr": "Détartrage", "en": "Cleaning", "ar": "تنظيف الأسنان" }, "minutes": 30, "price": 300 },
+    { "id": "filling", "name": { "fr": "Soin d’une carie", "en": "Filling", "ar": "علاج التسوس" }, "minutes": 60, "price": 350, "from": true },
+    { "id": "child", "name": { "fr": "Consultation enfant", "en": "Child check-up", "ar": "استشارة للأطفال" }, "minutes": 30, "price": 150 }
+  ]
+}
