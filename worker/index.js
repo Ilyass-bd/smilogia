@@ -1,4 +1,5 @@
 // The server: a Cloudflare Worker with a D1 (SQLite) database. It only handles /api/*.
+import { guard } from './guard.js'
 import config from '../site.config.json' with { type: 'json' }
 import { STEP, cabinetNow, checkRequest, openDays, periods } from '../shared/rules.js'
 
@@ -93,4 +94,4 @@ export async function handle(request, env, now = Date.now()) {
   return json({ error: 'not-found' }, 404)
 }
 
-export default { fetch: (request, env) => handle(request, env) }
+export default { fetch: (request, env) => guard('smilogia', request, env, () => handle(request, env)) }
